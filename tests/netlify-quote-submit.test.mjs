@@ -10,7 +10,8 @@ const ORIGINAL_FETCH = globalThis.fetch;
 const ENV_KEYS = [
   'GHL_PERSONAL_LINES_WEBHOOK_URL',
   'GHL_TRUCKING_WEBHOOK_URL',
-  'GHL_COMMERCIAL_WEBHOOK_URL'
+  'GHL_COMMERCIAL_WEBHOOK_URL',
+  'NOWCERTS_AGENCY_ID'
 ];
 
 function payload(overrides = {}) {
@@ -379,4 +380,87 @@ test('trucking application notes exceeding 12k reach CRM intact with individual 
   assert.equal(forwarded.v1_vin,'TEST-VIN');
   body.fields.notes='x'.repeat(48001);
   assert.equal((await quoteSubmit(request(body))).status,422);
+});
+
+const AGENCY_ID = '00000000-0000-4000-8000-000000000000';
+
+function recordingFetch(nowCerts = () => new Response('{}', { status: 200 })) {
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url: String(url), body: JSON.parse(options.body) });
+    if (String(url) === testExports.NOWCERTS_QUOTE_APPLICATION_URL) return nowCerts();
+    return new Response(JSON.stringify({ status: 'success' }), { status: 200 });
+  };
+  return calls;
+}
+
+test('completed personal auto request is copied to Momentum AMS after the CRM accepts it', async () => {
+  process.env.NOWCERTS_AGENCY_ID = AGENCY_ID;
+  const calls = recordingFetch();
+  const response = await quoteSubmit(request());
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls.map((call) => call.url), [
+    'https://crm.example.test/personal',
+    testExports.NOWCERTS_QUOTE_APPLICATION_URL
+  ]);
+  const sent = calls[1].body;
+  assert.equal(sent.AgencyID, AGENCY_ID);
+  assert.equal(sent['Form Name'], testExports.NOWCERTS_FORM_NAME);
+  assert.equal(sent.d1_name, 'Derrick Brown');
+  assert.equal(sent.v1_vin, '1HGCM82633A004352');
+  assert.equal(sent.submission_state, 'complete');
+});
+
+test('Momentum AMS copy is skipped for partial requests, other lines, and when not configured', async () => {
+  let calls = recordingFetch();
+  await quoteSubmit(request());
+  assert.equal(calls.length, 1, 'no agency id configured');
+
+  process.env.NOWCERTS_AGENCY_ID = 'not-an-agency-id';
+  calls = recordingFetch();
+  await quoteSubmit(request());
+  assert.equal(calls.length, 1, 'malformed agency id');
+
+  process.env.NOWCERTS_AGENCY_ID = AGENCY_ID;
+  calls = recordingFetch();
+  const partial = payload({ submission_state: 'partial', fields: { full_name: 'Derrick Brown', phone: '(770) 758-3197' } });
+  assert.equal((await quoteSubmit(request(partial))).status, 200);
+  assert.equal(calls.length, 1, 'partial request');
+
+  assert.equal(await testExports.copyToNowCerts('homeowners', 'complete', {}), 'skipped');
+  assert.equal(await testExports.copyToNowCerts('trucking', 'complete', {}), 'skipped');
+});
+
+test('Momentum AMS copy never runs when the CRM rejects the request', async () => {
+  process.env.NOWCERTS_AGENCY_ID = AGENCY_ID;
+  const calls = [];
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    return new Response('{}', { status: 500 });
+  };
+  assert.equal((await quoteSubmit(request())).status, 502);
+  assert.deepEqual(calls, ['https://crm.example.test/personal']);
+});
+
+test('Momentum AMS failure does not fail a request the CRM accepted', async () => {
+  process.env.NOWCERTS_AGENCY_ID = AGENCY_ID;
+  const warn = console.warn;
+  const warnings = [];
+  console.warn = (message) => warnings.push(String(message));
+  try {
+    recordingFetch(() => new Response('nope', { status: 500 }));
+    let response = await quoteSubmit(request());
+    assert.equal(response.status, 200);
+    assert.equal((await bodyOf(response)).ok, true);
+
+    recordingFetch(() => { throw new Error('socket hang up'); });
+    response = await quoteSubmit(request());
+    assert.equal(response.status, 200);
+  } finally {
+    console.warn = warn;
+  }
+  assert.deepEqual(warnings, [
+    'nowcerts_quote_application_failed status=500',
+    'nowcerts_quote_application_failed reason=network'
+  ]);
 });

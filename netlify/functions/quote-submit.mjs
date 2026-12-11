@@ -8,6 +8,14 @@ const UPSTREAM_TIMEOUT_MS = 8000;
 const MIN_COMPLETION_MS = 3000;
 const SUBMISSION_ID = /^[A-Za-z0-9-]{20,100}$/;
 
+// Momentum AMS (NowCerts) form webhook. A completed personal auto request is copied there as a
+// Quote Application so it can be sent on to TurboRater. The saved field mapping in Momentum AMS
+// is keyed on the Form Name, so changing this name means mapping the fields again.
+const NOWCERTS_QUOTE_APPLICATION_URL = 'https://api.nowcerts.com/api/PushJsonQuoteApplications';
+const NOWCERTS_FORM_NAME = 'Website Personal Auto Quote';
+const NOWCERTS_TIMEOUT_MS = 4000;
+const NOWCERTS_AGENCY_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const COMMON_FIELDS = new Set([
   'first_name', 'last_name', 'full_name', 'contact_name', 'phone', 'email',
   'contact_phone', 'contact_email', 'coverage_type', 'line_of_business',
@@ -328,6 +336,28 @@ async function forwardToCrm(webhookUrl, upstreamPayload, timeoutMs = UPSTREAM_TI
   }
 }
 
+// Best effort only: the CRM result above is what the customer sees. A Momentum AMS outage,
+// timeout or rejection must never fail a quote request that GoHighLevel already accepted.
+async function copyToNowCerts(line, state, upstreamPayload) {
+  if (line !== 'personal_auto' || state !== 'complete') return 'skipped';
+  const agencyId = String(process.env.NOWCERTS_AGENCY_ID || '').trim();
+  if (!NOWCERTS_AGENCY_ID.test(agencyId)) return 'not_configured';
+  const forwarded = await forwardToCrm(NOWCERTS_QUOTE_APPLICATION_URL, {
+    ...upstreamPayload,
+    AgencyID: agencyId,
+    'Form Name': NOWCERTS_FORM_NAME
+  }, NOWCERTS_TIMEOUT_MS);
+  if (forwarded.error) {
+    console.warn(`nowcerts_quote_application_failed reason=${forwarded.error}`);
+    return 'failed';
+  }
+  if (!forwarded.response.ok) {
+    console.warn(`nowcerts_quote_application_failed status=${forwarded.response.status}`);
+    return 'failed';
+  }
+  return 'sent';
+}
+
 async function handleSubmission(request) {
   const contentLength = Number(request.headers.get('content-length') || 0);
   if (contentLength > BODY_LIMIT) return fail(413, 'request_too_large', 'The submission is too large.');
@@ -391,6 +421,8 @@ async function handleSubmission(request) {
     return fail(502, 'crm_malformed_response', 'The CRM returned an invalid response. Please try again.');
   }
 
+  await copyToNowCerts(line, state, upstreamPayload);
+
   return json(200, { ok: true, submission_id: submissionId, submission_state: state });
 }
 
@@ -424,5 +456,8 @@ export const testExports = {
   truckingDynamicField,
   personalAutoDynamicField,
   validatePersonalAuto,
-  forwardToCrm
+  forwardToCrm,
+  copyToNowCerts,
+  NOWCERTS_QUOTE_APPLICATION_URL,
+  NOWCERTS_FORM_NAME
 };
