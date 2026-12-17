@@ -13,7 +13,7 @@ function page(file, query = '') {
   return w;
 }
 
-for (const file of ['trucking', 'new-authority-trucking-insurance', 'index']) {
+for (const file of ['trucking', 'new-authority-trucking-insurance', 'trucking-insurance-renewal', 'index']) {
   test(file + ' forwards only campaign parameters on transport links', () => {
     const w = page(file, '?' + params + '&email=private&view_submission=hidden');
     try {
@@ -38,7 +38,7 @@ for (const file of ['trucking', 'new-authority-trucking-insurance', 'index']) {
 }
 
 test('all transport destinations have one Ads bootstrap and the shared helper', () => {
-  for (const file of ['trucking','new-authority-trucking-insurance','trucking-quote','nemt-insurance',
+  for (const file of ['trucking','new-authority-trucking-insurance','trucking-insurance-renewal','trucking-quote','nemt-insurance',
     'georgia-motor-carrier-insurance','georgia-bobtail-non-trucking-liability','index']) {
     const html = read(file + '.html');
     assert.equal(html.split('gtag/js?id=AW-18335963415').length, 2, file);
@@ -69,8 +69,8 @@ test('latest tagged visit wins, stored click expires and unavailable storage is 
   } finally { w.close(); }
 });
 
-test('full and partial applications reach the simulated CRM with the same metadata and only one conversion', async () => {
-  const w = page('trucking-quote','?' + params + '&entry_page=trucking');
+for (const entry of ['trucking','trucking-insurance-renewal']) test(entry + ' full and partial applications reach the simulated CRM with the same metadata and only one conversion', async () => {
+  const w = page('trucking-quote','?' + params + '&entry_page=' + entry);
   const before = process.env.GHL_TRUCKING_WEBHOOK_URL;
   const original = globalThis.fetch;
   const sent = [], events = [];
@@ -115,7 +115,7 @@ test('full and partial applications reach the simulated CRM with the same metada
       assert.equal(row.campaign_id,'12');
       assert.equal(row.ad_group_id,'34');
       assert.equal(row.campaign,'trucks');
-      assert.equal(row.source_page,'/trucking');
+      assert.equal(row.source_page,'/' + entry);
       assert.equal(row.keyword,'box truck');
       assert.equal(row.source,'google-ads');
     }
