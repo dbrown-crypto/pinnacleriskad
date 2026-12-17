@@ -21,7 +21,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0A1A30;--bg2:#0E2340;--bg3:#143050;--deep:#061120;
+  --bg:#0A1A30;--bg2:#0E2340;--bg3:#143050;--card:#0F2942;--card2:#16324F;--rule:#22405C;
   --gold:#C9A94E;--gold-light:#E2CA7B;--cream:#F5F2EB;
   --text:#d8d3c8;--muted:#B7BCC4;--border:rgba(201,169,78,.15);--line:rgba(245,242,235,.1);
   --font-serif:'Playfair Display',Georgia,serif;--font-sans:'Raleway','Segoe UI',sans-serif;
@@ -47,7 +47,7 @@ section{position:relative}
 .rn-pad{padding:clamp(72px,9vw,124px) 0}
 
 /* hero */
-.rn-hero{min-height:min(880px,100svh);display:flex;align-items:center;overflow:hidden;background:var(--deep) url('/trucking-hero-poster.jpg') center/cover no-repeat;padding:clamp(112px,13vw,150px) 0 clamp(56px,7vw,88px)}
+.rn-hero{min-height:min(880px,100svh);display:flex;align-items:center;overflow:hidden;background:var(--bg) url('/trucking-hero-poster.jpg') center/cover no-repeat;padding:clamp(112px,13vw,150px) 0 clamp(56px,7vw,88px)}
 .rn-herovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(1.05) contrast(1.02)}
 .rn-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,17,32,.94) 0%,rgba(6,17,32,.72) 44%,rgba(6,17,32,.42) 100%),linear-gradient(180deg,rgba(6,17,32,.55),rgba(6,17,32,0) 32%,rgba(6,17,32,.78))}
 .rn-hero .rn-wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
@@ -60,32 +60,25 @@ section{position:relative}
 .rn-hero-facts li::before{content:'';width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none}
 
 /* starter card */
-.rn-start{background:rgba(9,23,42,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(201,169,78,.32);padding:clamp(26px,3vw,38px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.rn-start{background:rgba(15,41,66,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(201,169,78,.32);padding:clamp(26px,3vw,38px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .rn-start-kicker{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .rn-start h2{font-family:var(--font-serif);font-weight:500;color:var(--cream);font-size:1.65rem;line-height:1.2;margin:.7rem 0 .6rem}
 .rn-start p{font-size:.92rem;color:var(--muted)}
 .rn-start label{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);font-weight:600;margin:1.4rem 0 .5rem}
-.rn-start input{width:100%;background:rgba(6,17,32,.7);border:1px solid rgba(245,242,235,.22);color:var(--cream);font:500 1.1rem var(--font-sans);letter-spacing:.06em;padding:.95rem 1rem;border-radius:0;-webkit-appearance:none;appearance:none}
+.rn-start input{width:100%;background:rgba(10,26,48,.75);border:1px solid rgba(245,242,235,.22);color:var(--cream);font:500 1.1rem var(--font-sans);letter-spacing:.06em;padding:.95rem 1rem;border-radius:0;-webkit-appearance:none;appearance:none}
 .rn-start input::placeholder{color:#7d8796;letter-spacing:.02em;font-weight:400}
 .rn-start input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,169,78,.18)}
 .rn-start .rn-btn{width:100%;margin-top:14px}
 .rn-start-alt{display:block;text-align:center;margin-top:16px;font-size:.84rem;color:var(--gold-light);text-underline-offset:4px}
 .rn-start-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem!important;line-height:1.6}
 
-/* markets */
-.rn-markets{background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.rn-markets .rn-wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:34px;padding-bottom:34px}
-.rn-markets-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;max-width:170px;line-height:1.7}
-.rn-markets ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
-.rn-markets li{padding:6px clamp(14px,2vw,30px);border-left:1px solid var(--line);font-family:var(--font-serif);color:var(--cream);font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.3}
-.rn-markets li span{display:block;font-family:var(--font-sans);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
-.rn-markets-note{grid-column:1/-1;font-size:.8rem;color:#8f98a6;margin-top:-10px}
-
 /* fit */
 .rn-fit{background:var(--bg2)}
 .rn-fit .rn-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,96px);align-items:center}
 .rn-fit-photo{position:relative}
-.rn-fit-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:28% center;filter:saturate(.92) contrast(1.04)}
+.rn-fit-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:28% center;filter:saturate(.5) contrast(1.05) brightness(.92)}
+.rn-fit-photo picture{display:block;position:relative}
+.rn-fit-photo picture::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,48,.28),rgba(10,26,48,.62)),rgba(18,52,88,.3);mix-blend-mode:multiply}
 .rn-fit-photo::after{content:'';position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(201,169,78,.4);z-index:-1}
 .rn-fit-photo{z-index:0}
 .rn-fit-tag{position:absolute;left:0;bottom:28px;background:var(--gold);color:var(--bg);padding:14px 22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -96,7 +89,7 @@ section{position:relative}
 
 /* compare */
 .rn-compare-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,56px)}
-.rn-grid4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border)}
+.rn-grid4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);background:var(--card)}
 .rn-card{padding:clamp(24px,2.6vw,36px);border-left:1px solid var(--border);transition:background .3s}
 .rn-card:first-child{border-left:0}
 .rn-card:hover{background:rgba(201,169,78,.05)}
@@ -106,23 +99,25 @@ section{position:relative}
 
 /* sheet */
 .rn-sheet-wrap{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
-.rn-sheet{background:var(--cream);color:#1b2a40;box-shadow:0 34px 80px rgba(0,0,0,.5);padding:clamp(20px,2.4vw,32px);position:relative}
-.rn-sheet::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold)}
-.rn-sheet-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid #d9d3c3}
-.rn-sheet-top strong{font-family:var(--font-serif);font-weight:600;font-size:1.15rem;color:#0A1A30}
-.rn-sheet-top span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#8a6a1e;font-weight:700}
+.rn-sheet{background:var(--card);border:1px solid var(--border);color:var(--text);box-shadow:0 26px 60px rgba(0,0,0,.35);padding:clamp(20px,2.4vw,32px);position:relative}
+.rn-sheet::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--gold)}
+.rn-sheet-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.rn-sheet-top strong{font-family:var(--font-serif);font-weight:500;font-size:1.2rem;color:var(--cream)}
+.rn-sheet-top span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
 .rn-sheet table{width:100%;border-collapse:collapse;font-size:.86rem}
-.rn-sheet th,.rn-sheet td{text-align:left;padding:.78rem .6rem;border-bottom:1px solid #e3ddcd;vertical-align:middle}
-.rn-sheet thead th{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#5a6577;font-weight:700}
-.rn-sheet tbody th{font-weight:600;color:#0A1A30;width:34%}
-.rn-sheet td i{display:block;height:9px;border-radius:5px;background:#d5cfbf}
-.rn-sheet td:nth-child(2) i{background:#b9c1cd}
-.rn-sheet .pick{background:rgba(201,169,78,.16)}
-.rn-sheet thead .pick{color:#7a5c14}
-.rn-sheet-foot{font-size:.74rem;color:#5a6577;margin-top:12px}
+.rn-sheet th,.rn-sheet td{text-align:left;padding:.8rem .6rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+.rn-sheet thead th{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rn-sheet tbody th{font-weight:500;color:var(--cream);width:34%}
+.rn-sheet td i{display:block;height:8px;border-radius:4px;background:rgba(245,242,235,.2)}
+.rn-sheet td:nth-child(2) i{background:rgba(245,242,235,.34)}
+.rn-sheet .pick{background:rgba(201,169,78,.1)}
+.rn-sheet .pick i{background:rgba(201,169,78,.6)}
+.rn-sheet thead .pick{color:var(--gold-light)}
+.rn-sheet-foot{font-size:.76rem;color:#8A9099;margin-top:14px}
 
 /* timeline */
 .rn-time{background:var(--bg2)}
+.rn-handy{background:var(--card)}
 .rn-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,64px);position:relative;counter-reset:s}
 .rn-steps::before{content:'';position:absolute;left:0;right:0;top:11px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(201,169,78,.15))}
 .rn-steps li{position:relative;padding-top:44px}
@@ -138,15 +133,13 @@ section{position:relative}
 .rn-handy li::before{content:'';position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
 .rn-handy li small{color:#8f98a6}
 
-/* agent */
-.rn-agent .rn-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.rn-agent-photo{overflow:hidden;border:1px solid var(--border);aspect-ratio:4/5}
-.rn-agent-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.75);transform-origin:50% 20%}
-.rn-agent blockquote{font-family:var(--font-serif);font-style:italic;font-weight:500;color:var(--cream);font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.35;margin:1.2rem 0 1.4rem;text-wrap:balance}
-.rn-agent-sig{color:var(--gold-light);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.rn-agent-points{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,36px);margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
-.rn-agent-points strong{display:block;color:var(--cream);font-family:var(--font-serif);font-weight:500;font-size:1.1rem;margin-bottom:.3rem}
-.rn-agent-points li{font-size:.9rem;color:var(--muted)}
+/* advisory */
+.rn-adv-head{max-width:760px}
+.rn-adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(36px,4vw,56px)}
+.rn-adv-grid div{border-top:1px solid var(--border);padding-top:1.6rem}
+.rn-adv-grid b{font-family:var(--font-serif);font-weight:500;font-size:2rem;color:rgba(201,169,78,.6);display:block;line-height:1}
+.rn-adv-grid h3{font-family:var(--font-serif);font-weight:500;color:var(--cream);font-size:1.3rem;margin:1rem 0 .55rem;line-height:1.25}
+.rn-adv-grid p{font-size:.94rem;color:var(--muted)}
 
 /* faq */
 .rn-faq{background:var(--bg2)}
@@ -162,12 +155,12 @@ section{position:relative}
 .rn-faq-call a{color:var(--gold-light);font-weight:600;text-underline-offset:4px}
 
 /* cta */
-.rn-cta{text-align:center;background:radial-gradient(ellipse at center,rgba(201,169,78,.11),rgba(6,17,32,0) 62%),var(--deep);border-top:1px solid var(--border)}
+.rn-cta{text-align:center;background:radial-gradient(ellipse at center,rgba(18,52,88,.75),rgba(10,26,48,0) 65%),var(--bg);border-top:1px solid var(--border)}
 .rn-cta h2{font-family:var(--font-serif);font-weight:600;color:var(--cream);font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.12;text-wrap:balance}
 .rn-cta h2 em{font-style:italic;color:var(--gold-light)}
 .rn-cta p{max-width:540px;margin:1.3rem auto 0;color:var(--muted);font-size:1.04rem}
 .rn-cta .rn-hero-actions{justify-content:center}
-.rn-fine{max-width:760px;margin:2.4rem auto 0!important;font-size:.78rem!important;color:#8f98a6!important;line-height:1.65}
+.rn-fine{max-width:760px;margin:2.4rem auto 0!important;font-size:.78rem!important;color:#8A9099!important;line-height:1.65}
 
 /* sticky mobile bar */
 .rn-bar{display:none}
@@ -181,26 +174,22 @@ section{position:relative}
   .rn-grid4{grid-template-columns:repeat(2,1fr)}
   .rn-card:nth-child(3){border-left:0}
   .rn-card:nth-child(n+3){border-top:1px solid var(--border)}
-  .rn-markets .rn-wrap{grid-template-columns:1fr}
-  .rn-markets-label{max-width:none}
   .rn-handy{grid-template-columns:1fr}
   .rn-handy .rn-btn{justify-self:start}
 }
 @media(max-width:900px){
   .rn-hero{min-height:0;padding-top:112px}
-  .rn-hero .rn-wrap,.rn-fit .rn-wrap,.rn-compare-head,.rn-sheet-wrap,.rn-agent .rn-wrap,.rn-faq .rn-wrap{grid-template-columns:1fr}
+  .rn-hero .rn-wrap,.rn-fit .rn-wrap,.rn-compare-head,.rn-sheet-wrap,.rn-faq .rn-wrap{grid-template-columns:1fr}
   .rn-herovid{display:none}
   .rn-fit-photo{max-width:520px}
   .rn-fit-photo img{aspect-ratio:16/11}
   .rn-fit-photo::after{inset:12px -10px -12px 12px}
-  .rn-markets ul{grid-template-columns:repeat(2,1fr);gap:18px 0}
   .rn-steps{grid-template-columns:1fr;gap:30px}
   .rn-steps::before{left:6px;right:auto;top:8px;bottom:8px;width:1px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(201,169,78,.15))}
   .rn-steps li{padding:0 0 0 40px}
-  .rn-agent-photo{max-width:260px}
-  .rn-agent-points{grid-template-columns:1fr}
+  .rn-adv-grid{grid-template-columns:1fr}
   body{padding-bottom:64px}
-  .rn-bar{display:grid;grid-template-columns:1fr 1.5fr;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(6,17,32,.97);border-top:1px solid rgba(201,169,78,.35);padding:8px;gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .rn-bar{display:grid;grid-template-columns:1fr 1.5fr;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(10,26,48,.97);border-top:1px solid rgba(201,169,78,.35);padding:8px;gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
   .rn-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-decoration:none;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
   .rn-bar .c{border:1px solid rgba(245,242,235,.3);color:var(--cream)}
   .rn-bar .q{background:var(--gold);color:var(--bg)}
@@ -213,9 +202,6 @@ section{position:relative}
   .rn-grid4{grid-template-columns:1fr}
   .rn-card{border-left:0!important}
   .rn-card:nth-child(n+2){border-top:1px solid var(--border)}
-  .rn-markets ul{grid-template-columns:1fr;gap:0}
-  .rn-markets li{border-left:0;border-top:1px solid var(--line);padding:14px 0}
-  .rn-markets li:first-child{border-top:0;padding-top:0}
   .rn-handy ul{grid-template-columns:1fr}
   .rn-sheet{padding:16px 12px}
   .rn-sheet table{font-size:.76rem}
@@ -415,13 +401,13 @@ html:not(.pra-js) .pramob-close{display:none}
     <div>
       <div class="rn-eyebrow rule">Georgia trucking insurance renewals</div>
       <h1>Before you renew, <em>get a second opinion.</em></h1>
-      <p class="rn-hero-sub">Running 1 to 10 trucks and renewing in the next 60 days? Our independent Atlanta agency puts your renewal offer next to quotes from other carriers, so you can weigh premium, down payment and coverage before you sign.</p>
+      <p class="rn-hero-sub">Running 1 to 10 trucks and renewing in the next 60 days? Our Atlanta advisory team reviews your renewal offer against the wider market, so you can weigh premium, down payment and coverage before you sign.</p>
       <div class="rn-hero-actions">
         <a class="rn-btn rn-btn-gold" id="rnPrimary" href="/trucking-quote?entry_page=trucking-insurance-renewal">Start my renewal review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="rn-btn rn-btn-line" href="tel:+17707583197" data-call-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l2 5-3 2a15 15 0 0 0 7 7l2-3 5 2v5C11 22 2 13 3 3Z"/></svg>(770) 758-3197</a>
       </div>
       <ul class="rn-hero-facts">
-        <li>Independent agency</li>
+        <li>Advisor led renewal review</li>
         <li>Owner operators and small fleets</li>
         <li>No documents needed to start</li>
       </ul>
@@ -438,19 +424,6 @@ html:not(.pra-js) .pramob-close{display:none}
       <a class="rn-start-alt" href="/trucking-quote?entry_page=trucking-insurance-renewal">Continue without a USDOT number</a>
       <p class="rn-start-note" id="rnDotHelp">Enter your renewal date as the requested effective date. A quote request does not bind coverage or change your current policy.</p>
     </form>
-  </div>
-</section>
-
-<section class="rn-markets" aria-label="Carrier access">
-  <div class="rn-wrap">
-    <div class="rn-markets-label">Independent carrier access</div>
-    <ul>
-      <li>Progressive Commercial<span>Commercial auto</span></li>
-      <li>GEICO<span>Commercial auto</span></li>
-      <li>Berkshire Hathaway Homestate Companies<span>Commercial auto</span></li>
-      <li>Additional transportation markets<span>Through wholesale partners</span></li>
-    </ul>
-    <p class="rn-markets-note">Carrier names are trademarks of their owners. Which markets can quote depends on your operation and each carrier's underwriting.</p>
   </div>
 </section>
 
@@ -485,13 +458,13 @@ html:not(.pra-js) .pramob-close{display:none}
         <div class="rn-eyebrow">What we compare</div>
         <h2 class="rn-title">The whole offer, <em>not only the price.</em></h2>
       </div>
-      <p class="rn-lede">We cannot promise a lower premium, and we will not pretend to. What we can do is show you where your renewal stands against the markets available to your operation.</p>
+      <p class="rn-lede">We cannot promise a lower premium, and we will not pretend to. What we can do is show you where your renewal stands and advise you on what we see.</p>
     </div>
     <div class="rn-grid4">
-      <div class="rn-card rn-rv"><b>01</b><h3>Competitive premiums</h3><p>Your renewal premium beside quotes from other carriers for the same trucks, drivers and limits.</p></div>
+      <div class="rn-card rn-rv"><b>01</b><h3>Competitive premiums</h3><p>Your renewal premium beside the alternatives for the same trucks, drivers and limits.</p></div>
       <div class="rn-card rn-rv"><b>02</b><h3>Manageable down payments</h3><p>Down payment, installment schedule and total cost for the full term, so the monthly number fits your cash flow.</p></div>
       <div class="rn-card rn-rv"><b>03</b><h3>Coverage side by side</h3><p>Liability, cargo and physical damage limits and deductibles lined up, so you can see what a price difference actually buys.</p></div>
-      <div class="rn-card rn-rv"><b>04</b><h3>Personal service</h3><p>You work directly with Derrick Brown from the first quote through binding, certificates and the next renewal.</p></div>
+      <div class="rn-card rn-rv"><b>04</b><h3>Personal service</h3><p>A named advisor who knows your operation, answers the phone and stays with the account after it binds.</p></div>
     </div>
 
     <div class="rn-sheet-wrap">
@@ -514,7 +487,7 @@ html:not(.pra-js) .pramob-close{display:none}
             <tr><th>Physical damage deductible</th><td><i style="width:40%"></i></td><td class="pick"><i style="width:52%"></i></td><td><i style="width:40%"></i></td></tr>
           </tbody>
         </table>
-        <p class="rn-sheet-foot">Illustration only. Your comparison uses the figures from your declarations page and the quotes carriers return for your operation.</p>
+        <p class="rn-sheet-foot">Illustration only. Your comparison uses the figures from your declarations page and the terms offered for your operation.</p>
       </div>
     </div>
   </div>
@@ -526,8 +499,8 @@ html:not(.pra-js) .pramob-close{display:none}
     <h2 class="rn-title">Three steps <em>before your renewal date.</em></h2>
     <ol class="rn-steps">
       <li class="rn-rv"><span>Step one</span><h3>Tell us about your operation</h3><p>Start the application with your USDOT number and renewal date. Trucks, drivers, cargo and radius take a few more minutes.</p></li>
-      <li class="rn-rv"><span>Step two</span><h3>We approach the markets</h3><p>We submit your operation to the carriers that fit it and follow up with underwriters until quotes are in hand.</p></li>
-      <li class="rn-rv"><span>Step three</span><h3>You compare and decide</h3><p>Review the options beside your renewal offer. Stay where you are or move. Nothing changes unless you choose it.</p></li>
+      <li class="rn-rv"><span>Step two</span><h3>We review and go to market</h3><p>We study your current program, present your operation to the markets that fit it and follow up with underwriters until terms are in hand.</p></li>
+      <li class="rn-rv"><span>Step three</span><h3>You compare and decide</h3><p>We walk you through the options beside your renewal offer and give you our recommendation. Stay where you are or move. Nothing changes unless you choose it.</p></li>
     </ol>
     <div class="rn-handy">
       <h3>Helpful to have nearby</h3>
@@ -544,18 +517,17 @@ html:not(.pra-js) .pramob-close{display:none}
   </div>
 </section>
 
-<section class="rn-agent rn-pad">
+<section class="rn-pad" id="approach">
   <div class="rn-wrap">
-    <div class="rn-agent-photo rn-rv"><img src="/derrick-portrait.jpg" width="900" height="1125" loading="lazy" alt="Derrick Brown, founder of Pinnacle Risk Advisors"></div>
-    <div>
-      <div class="rn-eyebrow">One advisor, start to finish</div>
-      <blockquote>You deal with me directly, from the first quote to binding and every renewal after it. No rotating reps and no phone tree.</blockquote>
-      <div class="rn-agent-sig">Derrick Brown, Founder · Pinnacle Risk Advisors</div>
-      <ul class="rn-agent-points">
-        <li><strong>Independent</strong>We represent you across multiple carriers instead of selling one company's policy.</li>
-        <li><strong>Trucking focused</strong>Owner operators and small fleets are a core part of the agency's commercial book.</li>
-        <li><strong>Atlanta based</strong>2700 Cumberland Pkwy SE, serving Georgia motor carriers.</li>
-      </ul>
+    <div class="rn-adv-head">
+      <div class="rn-eyebrow">Our role</div>
+      <h2 class="rn-title">An advisor in your corner, <em>not a call center.</em></h2>
+      <p class="rn-lede">A renewal decision deserves more than a price. We review your program the way a risk advisor should: what you carry, what it costs and whether it still fits how you operate.</p>
+    </div>
+    <div class="rn-adv-grid">
+      <div class="rn-rv"><b>01</b><h3>We work for you</h3><p>Our recommendation is based on your operation and your contracts. If your current renewal is the right answer, we will say so.</p></div>
+      <div class="rn-rv"><b>02</b><h3>One advisor, start to finish</h3><p>You deal directly with Derrick Brown from the first review through binding, certificates and the next renewal.</p></div>
+      <div class="rn-rv"><b>03</b><h3>Straight answers</h3><p>Clear explanations of limits, deductibles, filings and payment terms, so you know exactly what you are signing.</p></div>
     </div>
   </div>
 </section>
@@ -571,7 +543,7 @@ html:not(.pra-js) .pramob-close{display:none}
       <details open><summary>Will a quote request affect my current policy?</summary><p>No. A quote request does not bind coverage, cancel anything or notify your current carrier. Your existing policy stays exactly as it is unless you decide to move.</p></details>
       <details><summary>Can you guarantee a lower premium?</summary><p>No. Pricing is set by each carrier's underwriting, and sometimes your renewal is already the strongest offer available. If that is the case, we will tell you.</p></details>
       <details><summary>How early should I start?</summary><p>Between 30 and 60 days before your renewal date works well. It leaves time for underwriters to respond and for you to compare without a deadline pressing on the decision.</p></details>
-      <details><summary>Which carriers do you work with?</summary><p>We have access to Progressive Commercial, GEICO, Berkshire Hathaway Homestate Companies and additional transportation markets. Which of them can offer terms depends on your operation, drivers, equipment and loss history.</p></details>
+      <details><summary>Which insurance companies do you work with?</summary><p>We place trucking coverage with Progressive Commercial, GEICO, Berkshire Hathaway Homestate Companies and additional transportation markets. Which of them can offer terms depends on your operation, drivers, equipment and loss history.</p></details>
       <details><summary>What if I have had claims or violations?</summary><p>Tell us up front. Loss history and driver records shape which markets will quote, and accurate information from the start gets you firm numbers faster.</p></details>
       <details><summary>Do I need documents to begin?</summary><p>No. You can start with your USDOT number and renewal date. A declarations page and loss runs help us match your current coverage, and you can send them afterward.</p></details>
     </div>
@@ -581,7 +553,7 @@ html:not(.pra-js) .pramob-close{display:none}
 <section class="rn-cta rn-pad">
   <div class="rn-wrap">
     <h2>Know your options <em>before you sign.</em></h2>
-    <p>Start your renewal review online, or call and talk with Derrick about what changed this year.</p>
+    <p>Start your renewal review online, or call and talk with an advisor about what changed this year.</p>
     <div class="rn-hero-actions">
       <a class="rn-btn rn-btn-gold" href="/trucking-quote?entry_page=trucking-insurance-renewal">Start my renewal review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       <a class="rn-btn rn-btn-line" href="tel:+17707583197" data-call-link>Call (770) 758-3197</a>
