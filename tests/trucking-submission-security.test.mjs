@@ -19,7 +19,7 @@ function fixture(url = 'https://pinnacleriskad.com/trucking-quote') {
   w.eval(guard);
   w.eval(shared);
   w.PinnacleQuote.createSession = () => ({
-    async submitComplete(data) { if (sent.failure) throw sent.failure; sent.crm.push(data); return { ok: true }; },
+    async submitComplete(data) { if (sent.failure) throw sent.failure; sent.crm.push(data); return { ok: true, submission_id: 'confirmed-trucking-test' }; },
     async submitPartial() { return { ok: true }; }
   });
   w.emailjs = { async send(service, template, data) { if (sent.emailFailure) throw new Error('Synthetic failure'); sent.email.push(data); } };
@@ -94,6 +94,7 @@ test('normal submissions deliver full notes to CRM and email without a data URL 
   assert.ok(!JSON.stringify(f.sent.email).includes('view_submission'));
   assert.equal(f.sent.prints.length, 0);
   assert.equal(f.sent.conversions.length, 1);
+  assert.equal(f.sent.conversions[0][2].transaction_id, 'confirmed-trucking-test');
   assert.equal(f.w.document.getElementById('success-screen').style.display, 'block');
   f.dom.window.close();
 });

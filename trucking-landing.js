@@ -10,10 +10,11 @@
   var ATTRIBUTION_KEYS = [
     'gclid', 'gbraid', 'wbraid', 'campaignid', 'adgroupid', 'keyword',
     'matchtype', 'creative', 'device', 'utm_campaign', 'utm_source',
-    'utm_medium', 'utm_content'
+    'utm_medium', 'utm_content', 'utm_term', 'utm_id', 'adgroup'
   ];
 
   function queryAttribution(search) {
+    if (root.PinnacleAttribution && search === root.location.search) return root.PinnacleAttribution.fields();
     var query = new URLSearchParams(search || '');
     return {
       gclid: query.get('gclid') || '',
@@ -184,6 +185,8 @@
       var honeypot = fields.website || '';
       delete fields.website;
       var attribution = queryAttribution(root.location ? root.location.search : '');
+      var paid = attribution.gclid || attribution.gbraid || attribution.wbraid ||
+        (/^google$/i.test(attribution.campaign_source) && /^(cpc|ppc|paidsearch|paid_search)$/i.test(attribution.campaign_medium));
       Object.assign(fields, attribution, {
         coverage_type: form.getAttribute('data-coverage') || 'Commercial Trucking',
         line_of_business: 'Commercial Trucking',
@@ -193,8 +196,8 @@
         page_url: root.location ? root.location.href : '',
         referrer: root.document ? root.document.referrer : '',
         landing_page_variant: variant,
-        lead_source: attribution.gclid || attribution.gbraid || attribution.wbraid ? 'Google Ads Trucking Landing Page' : 'Website Trucking Landing Page',
-        source: attribution.gclid || attribution.gbraid || attribution.wbraid ? 'google-ads' : 'website',
+        lead_source: paid ? 'Google Ads Trucking Landing Page' : 'Website Trucking Landing Page',
+        source: paid ? 'google-ads' : 'website',
         submitted_at: new Date().toISOString(),
         contact_name: fields.contact_name || '',
         contact_phone: fields.phone || '',
@@ -204,11 +207,13 @@
       });
 
       session.submitComplete(fields, honeypot).then(function (response) {
-        if (!response.duplicate) fireConversion({
-          submission_id: response.submission_id,
-          form_name: variant,
-          landing_page_variant: variant
-        });
+        try {
+          if (!response.duplicate && response.submission_id) fireConversion({
+            submission_id: response.submission_id,
+            form_name: variant,
+            landing_page_variant: variant
+          });
+        } catch (_) { /* A delivered lead must still see the confirmation. */ }
         if (continueLink) continueLink.href = continuationUrl(fields.usdot, root.location ? root.location.search : '', root.location ? root.location.pathname : '');
         form.hidden = true;
         show(success, true);

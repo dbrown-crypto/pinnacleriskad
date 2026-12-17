@@ -262,6 +262,7 @@ footer a:hover{color:var(--gold);}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"InsuranceAgency","@id":"https://pinnacleriskad.com/#agency","name":"Pinnacle Risk Advisors LLC","url":"https://pinnacleriskad.com/","telephone":"+1-770-758-3197","email":"dbrown@pinnacleriskad.com","image":"https://pinnacleriskad.com/atlanta-hero-poster.jpg","logo":"https://pinnacleriskad.com/pra-logo.png","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"2700 Cumberland Pkwy SE","addressLocality":"Atlanta","addressRegion":"GA","postalCode":"30339","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":33.8797,"longitude":-84.4682},"areaServed":["Georgia","Florida","Texas","Indiana","Utah","North Carolina","South Carolina"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:30"},"founder":{"@type":"Person","name":"Derrick Brown"},"sameAs":["https://g.page/r/CYpx_oi8HBDZEBM"]}
 </script>
+<script defer src="/attribution.js"></script>
 </head>
 <body><style id="pra-chrome-css">
 /* hide old chrome */
@@ -827,17 +828,6 @@ function showStatus(input,statusId){
     el.textContent=input.files.length===1?'\u2713 '+input.files[0].name:'\u2713 '+input.files.length+' files selected';
   }
 }
-var quoteSession = PinnacleQuote.createSession({ formKey: 'trucking-quote', lineOfBusiness: 'trucking' });
-document.getElementById('truckingQuoteForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-  if (!this.checkValidity()) { this.reportValidity(); return; }
-  var btn=document.getElementById('submit-btn');
-  btn.textContent='Submitting…';btn.disabled=true;
-  PinnacleQuote.clearFailure(this);
-  var data=PinnacleQuote.formToObject(this);
-  var honeypot=data.website||'';
-  delete data.website;
-  data['files_noted']='Documents not uploaded. Agency to request supporting documents separately.';
 function truckingEntryPage() {
   var allowed=['/trucking','/new-authority-trucking-insurance','/georgia-motor-carrier-insurance','/georgia-bobtail-non-trucking-liability'];
   function clean(value){return '/'+String(value||'').replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'');}
@@ -849,20 +839,41 @@ function truckingEntryPage() {
   }catch(e){}
   return '';
 }
-  data['lead_source']='Website Trucking Quote Page';
-  var entryPage=truckingEntryPage();
-  if(entryPage){data['source_page']=entryPage;data['notes']=(data['notes']?data['notes']+'\n':'')+'Trucking entry page: '+entryPage;}
+
+function truckingAttribution() {
+  var q = new URLSearchParams(window.location.search);
+  var fields = window.PinnacleAttribution ? window.PinnacleAttribution.fields() : {
+    gclid: q.get('gclid') || '', gbraid: q.get('gbraid') || '', wbraid: q.get('wbraid') || '',
+    campaign: q.get('utm_campaign') || '', ad_group: q.get('adgroup') || q.get('utm_content') || ''
+  };
+  var paid = fields.gclid || fields.gbraid || fields.wbraid ||
+    (/^google$/i.test(fields.campaign_source) && /^(cpc|ppc|paidsearch|paid_search)$/i.test(fields.campaign_medium));
+  fields.source = paid ? 'google-ads' : 'website';
+  fields.lead_source = paid ? 'Google Ads Trucking Quote Page' : 'Website Trucking Quote Page';
+  var entry = truckingEntryPage();
+  if (entry) fields.source_page = entry;
+  return fields;
+}
+var quoteSession = PinnacleQuote.createSession({ formKey: 'trucking-quote', lineOfBusiness: 'trucking' });
+document.getElementById('truckingQuoteForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  if (!this.checkValidity()) { this.reportValidity(); return; }
+  var btn=document.getElementById('submit-btn');
+  btn.textContent='Submitting…';btn.disabled=true;
+  PinnacleQuote.clearFailure(this);
+  var data=PinnacleQuote.formToObject(this);
+  var honeypot=data.website||'';
+  delete data.website;
+  data['files_noted']='Documents not uploaded. Agency to request supporting documents separately.';
+  Object.assign(data, truckingAttribution());
+  var entryPage=data.source_page;
+  if(entryPage){data['notes']=(data['notes']?data['notes']+'\n':'')+'Trucking entry page: '+entryPage;}
   data['submitted_at']=new Date().toISOString();
   data['form_page']='/trucking-quote';
   data['contact_email']=data['email']||'';
   data['contact_phone']=data['phone']||'';
   data['contact_name']=data['contact_name']||'';
   try{
-    var qp = new URLSearchParams(window.location.search);
-    data['source']=qp.get('gclid')?'google-ads':'website';
-    data['gclid']=qp.get('gclid')||'';
-    data['ad_group']=qp.get('adgroup')||qp.get('utm_content')||'';
-    data['campaign']=qp.get('utm_campaign')||'';
     data['form']='trucking-quote';
     data['page_url']=window.location.href;
     data['company']=data['business_name']||'';
@@ -873,10 +884,15 @@ function truckingEntryPage() {
     var crmFields=Object.assign({},data,{notes:buildTruckingDetails(data)});
     var primary=await quoteSession.submitComplete(crmFields,honeypot);
     if(!primary.duplicate){
+      try {
+        if (typeof gtag === 'function' && primary.submission_id) {
+          gtag('event', 'conversion', {
+            send_to: 'AW-18335963415/EQMqCIG2sNMcEJeyoqdE',
+            transaction_id: primary.submission_id
+          });
+        }
+      } catch (_) { /* A tracking error cannot undo a delivered application. */ }
       await PinnacleQuote.notifySecondary(function(){return sendPDFByEmail(data);});
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {'send_to': 'AW-18335963415/EQMqCIG2sNMcEJeyoqdE'});
-      }
     }
     lastSubmissionData=data;
     document.getElementById('truckingQuoteForm').style.display='none';
@@ -1507,19 +1523,16 @@ function fieldVal(n){ var el = document.querySelector('[name="'+n+'"]'); return 
 async function captureLead(){
   var email = fieldVal('email'), phone = fieldVal('phone');
   if(!email && !phone) return;
-  var qp = new URLSearchParams(window.location.search);
   try{
-    await quoteSession.submitPartial({
+    await quoteSession.submitPartial(Object.assign(truckingAttribution(), {
       contact_name: fieldVal('contact_name'), phone: phone, email: email,
       business_name: fieldVal('business_name'), company: fieldVal('business_name'),
       usdot: fieldVal('usdot'), dot_number: fieldVal('usdot'),
       mc_number: fieldVal('mc_number'),
-      source: qp.get('gclid') ? 'google-ads' : 'website',
-      gclid: qp.get('gclid') || '', campaign: qp.get('utm_campaign') || '',
       form: 'trucking-quote', lead_status: 'partial-incomplete',
       note: 'Started the trucking quote form and provided contact info but has not submitted yet.',
       page_url: window.location.href
-    }, fieldVal('website'));
+    }), fieldVal('website'));
   } catch(error){ PinnacleQuote.logDiagnostic('trucking_partial_submit_failed', error); }
 }
 
