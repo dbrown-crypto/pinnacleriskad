@@ -976,7 +976,8 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'&&e.key!=='Es
       phone: data.phone, email: data.email, company: data.company, state: data.state,
       coverage: 'NEMT Insurance', coverage_type: 'NEMT Insurance', line_of_business: 'NEMT Insurance',
       details: quoteDetails(data),
-      form_depth: 'short', landing_page_variant: 'nemt-' + entrySection,
+      // HighLevel routes this exact value. Keep the entry section in details and analytics.
+      form_depth: 'short', landing_page_variant: 'nemt-insurance',
       form_page: '/nemt-insurance', source_page: '/nemt-insurance', page_url: location.href,
       referrer: document.referrer, submitted_at: new Date().toISOString(),
       smsServiceConsent: String(sms), smsMarketingConsent: 'false',
