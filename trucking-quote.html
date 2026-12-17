@@ -829,7 +829,7 @@ function showStatus(input,statusId){
   }
 }
 function truckingEntryPage() {
-  var allowed=['/trucking','/new-authority-trucking-insurance','/georgia-motor-carrier-insurance','/georgia-bobtail-non-trucking-liability'];
+  var allowed=['/trucking-insurance-renewal','/trucking','/new-authority-trucking-insurance','/georgia-motor-carrier-insurance','/georgia-bobtail-non-trucking-liability'];
   function clean(value){return '/'+String(value||'').replace(/^\//,'').replace(/\.html$/,'').replace(/\/$/,'');}
   try {
     var q=new URLSearchParams(window.location.search);
