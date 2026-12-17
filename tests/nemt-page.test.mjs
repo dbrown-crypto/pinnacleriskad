@@ -31,7 +31,7 @@ function fixture({ query = '', referrer = '', apiAvailable = true, consent = fal
       ...(apiAvailable ? { PinnacleQuote: api } : {}),
       ...(tracking ? { gtag(...args) { if (trackingThrows) throw new Error('Tag blocked'); conversions.push(args); } } : {})
     },
-    document: { referrer, getElementById: id => ({ nemtForm: form, nemtSuccess: success, nemtUnavailable: unavailable })[id] },
+    document: { referrer, querySelectorAll: () => [], getElementById: id => ({ nemtForm: form, nemtSuccess: success, nemtUnavailable: unavailable })[id] },
     location: { pathname: '/nemt-insurance.html', hostname: 'pinnacleriskad.com', href: 'https://pinnacleriskad.com/nemt-insurance.html' + query, search: query },
     URLSearchParams, URL, Date
   };
@@ -43,10 +43,10 @@ test('NEMT content has valid scripts, matching visible FAQs, canonical URL and o
   inlineScripts.forEach(match => new vm.Script(match[1]));
   const schemas = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
   const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
-  assert.equal(faq.mainEntity.length, 14);
+  assert.equal(faq.mainEntity.length, 16);
   faq.mainEntity.forEach(question => { assert.ok(page.includes(question.name.replaceAll('&', '&amp;').replaceAll('’', '&#x27;')) || page.includes(question.name)); assert.ok(page.includes(question.acceptedAnswer.text)); });
   assert.equal((page.match(/<h1>/g) || []).length, 1);
-  assert.match(page, /rel="canonical" href="https:\/\/pinnacleriskad.com\/nemt-insurance.html"/);
+  assert.match(page, /rel="canonical" href="https:\/\/pinnacleriskad.com\/nemt-insurance"/);
   assert.doesNotMatch(page, /family=Cormorant|family=DM/);
 });
 

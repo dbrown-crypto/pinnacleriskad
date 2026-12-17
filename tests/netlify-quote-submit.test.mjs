@@ -224,6 +224,17 @@ test('all static form fields are accepted by their line allowlist', () => {
       const field = control[1];
       const tag = control[0];
       if (field === 'website' || field.startsWith('_') || /\btype=["']file["']/i.test(tag)) continue;
+      // The landlord wizard folds these fields into notes before posting.
+      if (line === 'landlord' && ['owner_name', 'current_carrier'].includes(field)) {
+        const start = html.indexOf("document.getElementById('landlord-quote-form').addEventListener('submit'");
+        const end = html.indexOf('var submissionData = Object.assign({}, data', start);
+        assert.ok(start >= 0 && end > start);
+        const preparation = html.slice(start, end);
+        assert.ok(preparation.includes("opt('" + field + "')"));
+        assert.ok(preparation.includes('delete data.' + field + ';'));
+        assert.ok(html.slice(end).includes('notes:details + portfolio'));
+        continue;
+      }
       const allowed = testExports.FIELD_ALLOWLISTS[line].has(field)
         || (line === 'trucking' && testExports.truckingDynamicField(field))
         || (line === 'personal_auto' && testExports.personalAutoDynamicField(field));

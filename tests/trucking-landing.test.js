@@ -19,7 +19,7 @@ test('captures ValueTrack and UTM attribution independently', () => {
 
 test('step-two URL carries DOT and non-PII click attribution', () => {
   const url = Landing.continuationUrl('12-34 567', '?gclid=abc&campaignid=10&keyword=bobtail%20insurance&utm_campaign=ga');
-  assert.equal(url, '/trucking-quote.html?dot=1234567&gclid=abc&campaignid=10&keyword=bobtail+insurance&utm_campaign=ga');
+  assert.equal(url, '/trucking-quote?dot=1234567&gclid=abc&campaignid=10&keyword=bobtail+insurance&utm_campaign=ga');
   assert.equal(url.includes('email='), false);
   assert.equal(url.includes('phone='), false);
 });
